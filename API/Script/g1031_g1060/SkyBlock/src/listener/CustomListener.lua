@@ -1,0 +1,77 @@
+---
+--- Created by Jimmy.
+--- DateTime: 2018/6/8 0008 11:51
+---
+CustomListener = {}
+
+function CustomListener:init()
+    ConsumeTipMsgEvent.registerCallBack(self.onConsumeTipMsg)
+    ConsumeDiamondsEvent.registerCallBack(self.onConsumeDiamonds)
+end
+
+function CustomListener.onConsumeTipMsg(rakssid, extra, isRight)
+    if isRight == false then
+        return
+    end
+    local player = PlayerManager:getPlayerByRakssid(rakssid)
+    if player == nil then
+        return
+    end
+    local info = StringUtil.split(extra, "#")
+    if #info == 2 then
+        local extra1 = tostring(info[1])
+        local extra2 = tonumber(info[2])
+
+        if extra1 == "BuyExArea" then
+            player:getExtendArea()
+        elseif extra1 == Define.dareTaskTip.AddTimes then
+            player:addDareTaskTimes()
+            return
+        elseif extra1 == Define.dareTaskTip.Refresh then
+            player:refreshDareTask()
+            return 
+        end
+    end
+end
+
+function CustomListener.onConsumeDiamonds(rakssid, isSuccess, message, extra)
+    HostApi.log("extra == "..extra)
+    if isSuccess == false then
+        return
+    end
+
+    local player = PlayerManager:getPlayerByRakssid(rakssid)
+    if player == nil then
+        return
+    end
+    local info = StringUtil.split(extra, "#")
+    if #info == 2 then
+        
+        local data = StringUtil.split(info[2], "@")
+        local data_1 = 0
+        local data_2 = 0
+        if #data == 2 then
+            data_1 = tonumber(data[1])
+            data_2 = tonumber(data[2])
+        end
+        
+
+        local extra1 = tostring(info[1])
+        local extra2 = tonumber(info[2])
+
+    
+        if extra1 == Define.dareTaskTip.AddTimes then
+            player:addDareTaskTimesSuccess()
+            return
+        elseif extra1 == Define.dareTaskTip.Refresh then
+            player:refreshDareTaskSuccess()
+            return 
+        elseif extra1 == Define.buyGood and #data == 2 then
+            AppShopConfig:BuyGoodSuccess(player, data_1, data_2)
+            return 
+        end
+    end
+end
+
+return CustomListener
+--endregion

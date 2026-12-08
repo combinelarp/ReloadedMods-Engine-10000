@@ -1,0 +1,214 @@
+--------------------------------------------------------------------------------
+LOG START: 08-12-2026 18:41:36
+--------------------------------------------------------------------------------
+(Main) 2026-12-08 18:41:36 [INFO]: Config loaded from config.json
+(Main) 2026-12-08 18:41:36 [INFO]: Loaded config.yml from: map/m1000/config.yml
+(Main) 2026-12-08 18:41:36 [INFO]: Spawn position loaded from config.yml: [1752, 35, -664]
+(Main) 2026-12-08 18:41:36 [DEBUG]: IP=0.0.0.0, Port=19130, Max Players=20, Map Path=map/m1000, Online Mode=false
+(Main) 2026-12-08 18:41:36 [INFO]: [ChestGUI] ==================================================
+(Main) 2026-12-08 18:41:36 [INFO]: [ChestGUI] ## ChestGUI Plugin ##
+(Main) 2026-12-08 18:41:36 [INFO]: [ChestGUI] Status -> RUNNING!
+(Main) 2026-12-08 18:41:36 [INFO]: [ChestGUI] Author -> ZNFDev
+(Main) 2026-12-08 18:41:36 [INFO]: [ChestGUI] ==================================================
+(Main) 2026-12-08 18:41:36 [INFO]: Starting server...
+(Main) 2026-12-08 18:41:36 [INFO]: Server started at 0.0.0.0:19130
+(Main) 2026-12-08 18:41:36 [INFO]: Server started
+(Main) 2026-12-08 18:41:36 [INFO]: SqliteDB: opened gameData/game.db
+(Main) 2026-12-08 18:41:36 [INFO]: MultiLanTipSetting: loaded 527 game tips from Media/Setting/GameTip
+(Main) 2026-12-08 18:41:36 [INFO]: Loading script: Script/g1001_g1030/ClanWar/src/ScriptMain.lua
+(Main) 2026-12-08 18:41:36 [INFO]: [HostApi.log] ScriptMain.init
+(Main) 2026-12-08 18:41:36 [INFO]: Scripts loaded successfully
+(Main) 2026-12-08 18:41:36 [INFO]: [HostApi.log] {["registerCallBack"] = nil,}
+(Main) 2026-12-08 18:41:36 [INFO]: Spawn position after GameInit: [1761, 35, -663]
+(Main) 2026-12-08 18:41:52 [INFO]: [New Connection] session id -> 2752946743
+(Main) 2026-12-08 18:41:52 [INFO]: [MobileGame] login from 2752946743: openId=8954d9d4f6b241358022b8729562a8fd name=Guest4531 entityId=1 (marker=0x40 nameLenByte=18 realNameLen=9)
+(Main) 2026-12-08 18:41:52 [WARN]: [MobileGame] login name length byte (18) does not match parsed name length (9) for Guest4531
+(Main) 2026-12-08 18:41:52 [INFO]: [MobileGame] -> login response to 2752946743 (entityId=1 spawn=1761,35,-663 players=0)
+(Main) 2026-12-08 18:41:52 [INFO]: [MobileGame] -> LoginSuccEvent to 2752946743
+(Main) 2026-12-08 18:41:52 [DEBUG]: Entity kreated id=1
+(Main) 2026-12-08 18:41:52 [DEBUG]: EntityLivingBase created id=1
+(Main) 2026-12-08 18:41:52 [INFO]: EntityPlayer created id=1 name=Guest4531 platform=3856055893224588007
+(Main) 2026-12-08 18:41:52 [INFO]: EntityPlayerMP created name=Guest4531 raknet=2752946743
+(Main) 2026-12-08 18:41:52 [INFO]: EntityTracker: tracking entity id=1
+(Main) 2026-12-08 18:41:52 [INFO]: mobile login registered in game layer, sid 2752946743, name Guest4531
+(Main) 2026-12-08 18:41:52 [INFO]: [MobileGame] -> chat relay "▢FFFF00001▢FF00FFFF players in game.▥" from SERVER to 2752946743
+(Main) 2026-12-08 18:41:52 [INFO]: [HostApi.log] PlayerManager:addPlayer(PlayerCount=1)
+(Main) 2026-12-08 18:41:52 [INFO]: [MobileGame] -> chat relay "▢FF00FF00Game Start, Good Luck.▥" from SERVER to 2752946743
+(Main) 2026-12-08 18:41:52 [INFO]: [MobileGame] -> chat relay "▢FF00FF00Welcome to Battle Field! Please take up your weapons to pillage the adverse flag and put it at your own placement of flag, and get more points.▥" from SERVER to 2752946743
+(Main) 2026-12-08 18:41:52 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:41:52 [INFO]: [MobileGame] -> chat relay "▢FF00FF00The game will end after ▢FFFF00008  minutes▥" from SERVER to 2752946743
+(Main) 2026-12-08 18:41:54 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:41:55 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:41:55 [INFO]: [MobileGame] -> block update (1762,34,-663) = air for Guest4531
+(Main) 2026-12-08 18:41:55 [INFO]: [MobileGame] chest open from Guest4531: pos=(1763,36,-664) len=18
+(Main) 2026-12-08 18:41:55 [INFO]: [MobileGame] -> system notification chatType=3 to Guest4531: Chest at: 1763, 36, -664
+(Main) 2026-12-08 18:41:55 [INFO]: [MobileGame] -> chest inventory to 2752946743 at (1763,36,-664)
+(Main) 2026-12-08 18:41:56 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:41:57 [DEBUG]: [MobileGame] unhandled C2S 0x1c from 2752946743 (4 bytes)
+(Main) 2026-12-08 18:41:58 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:00 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:01 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:01 [INFO]: [MobileGame] -> block update (1762,34,-663) = air for Guest4531
+(Main) 2026-12-08 18:42:01 [INFO]: [MobileGame] chest open from Guest4531: pos=(1763,36,-662) len=18
+(Main) 2026-12-08 18:42:01 [INFO]: [MobileGame] -> system notification chatType=3 to Guest4531: Chest at: 1763, 36, -662
+(Main) 2026-12-08 18:42:01 [INFO]: [MobileGame] -> chest inventory to 2752946743 at (1763,36,-662)
+(Main) 2026-12-08 18:42:02 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:03 [DEBUG]: [MobileGame] unhandled C2S 0x1c from 2752946743 (4 bytes)
+(Main) 2026-12-08 18:42:04 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:06 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] -> block update (1752,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] block break from Guest4531 (5 bytes): aa 1b 46 bd 0a
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] -> block update (1751,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] -> block update (1751,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] -> block update (1751,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] -> block update (1751,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] -> block update (1751,33,-668) = air for Guest4531
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] -> block update (1751,33,-668) = air for Guest4531
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] -> block update (1750,33,-668) = air for Guest4531
+(Main) 2026-12-08 18:42:08 [DEBUG]: [MobileGame] unhandled C2S 0x11 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] -> block update (1749,33,-668) = air for Guest4531
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] block break from Guest4531 (5 bytes): a4 1b 46 bf 0a
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:08 [INFO]: [MobileGame] -> block update (1749,33,-668) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1749,33,-668) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [DEBUG]: [MobileGame] unhandled C2S 0x11 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] block break from Guest4531 (5 bytes): a2 1b 46 bd 0a
+(Main) 2026-12-08 18:42:09 [DEBUG]: [MobileGame] unhandled C2S 0x11 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1748,33,-668) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] block break from Guest4531 (5 bytes): 9a 1b 44 bb 0a
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1748,33,-668) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1748,33,-668) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [DEBUG]: [MobileGame] unhandled C2S 0x11 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] block break from Guest4531 (5 bytes): 9a 1b 44 b9 0a
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1748,33,-668) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1748,33,-668) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [DEBUG]: [MobileGame] unhandled C2S 0x11 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] block break from Guest4531 (5 bytes): a2 1b 46 b7 0a
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1747,33,-668) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1747,33,-668) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1747,33,-668) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1747,33,-668) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1747,33,-668) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1746,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1746,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1746,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [DEBUG]: [MobileGame] unhandled C2S 0x11 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] block break from Guest4531 (5 bytes): 9a 1b 42 b1 0a
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1746,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1746,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1746,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:09 [INFO]: [MobileGame] -> block update (1746,33,-666) = air for Guest4531
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] -> block update (1746,33,-666) = air for Guest4531
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] -> block update (1746,33,-666) = air for Guest4531
+(Main) 2026-12-08 18:42:10 [DEBUG]: [MobileGame] unhandled C2S 0x11 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] block break from Guest4531 (5 bytes): 98 1b 42 b1 0a
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] -> block update (1746,33,-666) = air for Guest4531
+(Main) 2026-12-08 18:42:10 [DEBUG]: [MobileGame] unhandled C2S 0x11 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] block break from Guest4531 (5 bytes): 96 1b 42 b1 0a
+(Main) 2026-12-08 18:42:10 [DEBUG]: [MobileGame] unhandled C2S 0x11 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] -> block update (1745,33,-665) = air for Guest4531
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] block break from Guest4531 (5 bytes): 9a 1b 44 b7 0a
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] -> block update (1744,33,-665) = air for Guest4531
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] -> block update (1744,33,-665) = air for Guest4531
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] -> block update (1744,33,-665) = air for Guest4531
+(Main) 2026-12-08 18:42:10 [DEBUG]: [MobileGame] unhandled C2S 0x11 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] block break from Guest4531 (5 bytes): 9a 1b 44 b9 0a
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] -> block update (1744,33,-665) = air for Guest4531
+(Main) 2026-12-08 18:42:10 [DEBUG]: [MobileGame] unhandled C2S 0x11 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] block break from Guest4531 (5 bytes): 9a 1b 42 bb 0a
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] -> block update (1744,33,-665) = air for Guest4531
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] -> block update (1743,33,-665) = air for Guest4531
+(Main) 2026-12-08 18:42:10 [DEBUG]: [MobileGame] unhandled C2S 0x11 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] block break from Guest4531 (5 bytes): 9a 1b 42 bd 0a
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] -> block update (1743,33,-665) = air for Guest4531
+(Main) 2026-12-08 18:42:10 [DEBUG]: [MobileGame] unhandled C2S 0x11 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:10 [INFO]: [MobileGame] block break from Guest4531 (5 bytes): 9a 1b 42 bf 0a
+(Main) 2026-12-08 18:42:10 [DEBUG]: [MobileGame] unhandled C2S 0x11 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] -> block update (1742,33,-666) = air for Guest4531
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] block break from Guest4531 (5 bytes): a2 1b 42 c1 0a
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] -> block update (1742,33,-666) = air for Guest4531
+(Main) 2026-12-08 18:42:11 [DEBUG]: [MobileGame] unhandled C2S 0x11 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] block break from Guest4531 (5 bytes): a2 1b 44 bd 0a
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] -> block update (1742,33,-666) = air for Guest4531
+(Main) 2026-12-08 18:42:11 [DEBUG]: [MobileGame] unhandled C2S 0x11 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] block break from Guest4531 (5 bytes): a2 1b 44 bb 0a
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] -> block update (1742,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] -> block update (1742,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] -> block update (1742,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] -> block update (1742,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] -> block update (1742,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] -> block update (1742,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] -> block update (1742,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] player action Guest4531: type=0x02
+(Main) 2026-12-08 18:42:11 [INFO]: [MobileGame] -> block update (1742,33,-667) = air for Guest4531
+(Main) 2026-12-08 18:42:11 [DEBUG]: [MobileGame] unhandled C2S 0x11 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:12 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:14 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:16 [DEBUG]: [MobileGame] unhandled C2S 0x02 from 2752946743 (1 bytes)
+(Main) 2026-12-08 18:42:16 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:18 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:20 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:22 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:24 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:26 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:28 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:30 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:32 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:34 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:36 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:38 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:40 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:42 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:44 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:46 [INFO]: [MobileGame] -> system notification chatType=2 to Guest4531: ▢FF00FF00Flags ▢FFFF00000▢FF00FF00 - ▢FF0000FF0 ▢FF00FF00 Kills ▢FFFF00000▢FF00FF00 - ▢FF0000FF0▢FF00FF00 Players ▢FFFF00000▢FF00FF00 - ▢FF0000FF1 ▢FF00FF00 Scores ▢FFFF00000▢FF00FF00 - ▢FF0000FF0
+(Main) 2026-12-08 18:42:46 [INFO]: [Disconnected] session id -> 2752946743

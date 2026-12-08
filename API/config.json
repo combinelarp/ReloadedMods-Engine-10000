@@ -1,0 +1,11 @@
+{
+    "ip": "0.0.0.0",
+    "luaGameFolder": "Script/g1001_g1030/ClanWar/src",
+    "mapFolder": "map/m1000",
+    "maxPlayers": 20,
+    "onlineMode": 0,
+    "port": 19130,
+    "spawnPosX": -24,
+    "spawnPosY": 19,
+    "spawnPosZ": 202
+}
