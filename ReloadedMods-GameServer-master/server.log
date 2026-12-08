@@ -1,0 +1,21 @@
+--------------------------------------------------------------------------------
+LOG START: 08-12-2026 16:01:43
+--------------------------------------------------------------------------------
+(Main) 2026-12-08 16:01:43 [WARN]: config.json not found, creating default
+(Main) 2026-12-08 16:01:43 [INFO]: Config loaded from config.json
+(Main) 2026-12-08 16:01:43 [WARN]: Could not find config.yml (tried multiple paths for mapFolder=map/m1000)
+(Main) 2026-12-08 16:01:43 [DEBUG]: IP=0.0.0.0, Port=19130, Max Players=20, Map Path=map/m1000, Online Mode=false
+(Main) 2026-12-08 16:01:43 [INFO]: [ChestGUI] ==================================================
+(Main) 2026-12-08 16:01:43 [INFO]: [ChestGUI] ## ChestGUI Plugin ##
+(Main) 2026-12-08 16:01:43 [INFO]: [ChestGUI] Status -> RUNNING!
+(Main) 2026-12-08 16:01:43 [INFO]: [ChestGUI] Author -> ZNFDev
+(Main) 2026-12-08 16:01:43 [INFO]: [ChestGUI] ==================================================
+(Main) 2026-12-08 16:01:43 [INFO]: Starting server...
+(Main) 2026-12-08 16:01:43 [INFO]: Server started at 0.0.0.0:19130
+(Main) 2026-12-08 16:01:43 [INFO]: Server started
+(Main) 2026-12-08 16:01:43 [INFO]: SqliteDB: opened gameData/game.db
+(Main) 2026-12-08 16:01:43 [WARN]: MultiLanTipSetting: cannot open Media/Setting/GameTip
+(Main) 2026-12-08 16:01:43 [INFO]: Loading script: Script/g1001_g1030/JailBreak/src/ScriptMain.lua
+(Main) 2026-12-08 16:01:43 [ERROR]: [Lua] loadfile error: cannot open Script/g1001_g1030/JailBreak/src/ScriptMain.lua: No such file or directory
+(Main) 2026-12-08 16:01:43 [INFO]: Scripts loaded successfully
+(Main) 2026-12-08 16:01:43 [INFO]: Spawn position after GameInit: [14, 63, 14]
