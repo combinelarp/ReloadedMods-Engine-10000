@@ -15,295 +15,295 @@
 
 namespace {
 
-// ---------------------------------------------------------------------------
-// Game packet ids (same values as the Python responder / mobile client v34_1)
-// ---------------------------------------------------------------------------
-constexpr ui8 ID_LOGIN                 = 0x01; // C2S/S2C login + spawn info
-constexpr ui8 ID_POSITION              = 0x05; // C2S position/rotation
-constexpr ui8 ID_PLAYER_ACTION         = 0x04; // C2S player action
-constexpr ui8 ID_BLOCK_BREAK           = 0x10; // C2S block break
-constexpr ui8 ID_BLOCK_ACTION          = 0x03; // C2S block action (attack/break/place)
-constexpr ui8 ID_CHAT                  = 0x14; // C2S chat
-constexpr ui8 ID_BLOCK_UPDATE          = 0x0b; // S2C spawned block update
-constexpr ui8 ID_PLAYER_SPAWN          = 0x0c; // S2C create another player entity
-constexpr ui8 ID_POSITION_UPDATE       = 0x08; // S2C move an existing entity
-constexpr ui8 ID_CHAT_S2C              = 0x19; // S2C chat line
-constexpr ui8 ID_PING_C2S              = 0x19; // C2S keepalive (direction-specific)
-constexpr ui8 ID_LOGIN_SUCC            = 34;   // S2C LoginSuccEvent (raw int32)
-constexpr ui8 ID_CHAT_NOTIFICATION     = 0x25; // S2C ChatMessageNotification (chatType + ChatComponentNotification)
+    // ---------------------------------------------------------------------------
+    // Game packet ids (same values as the Python responder / mobile client v34_1)
+    // ---------------------------------------------------------------------------
+    constexpr ui8 ID_LOGIN                 = 0x01; // C2S/S2C login + spawn info
+    constexpr ui8 ID_POSITION              = 0x05; // C2S position/rotation
+    constexpr ui8 ID_PLAYER_ACTION         = 0x04; // C2S player action
+    constexpr ui8 ID_BLOCK_BREAK           = 0x10; // C2S block break
+    constexpr ui8 ID_BLOCK_ACTION          = 0x03; // C2S block action (attack/break/place)
+    constexpr ui8 ID_CHAT                  = 0x14; // C2S chat
+    constexpr ui8 ID_BLOCK_UPDATE          = 0x0b; // S2C spawned block update
+    constexpr ui8 ID_PLAYER_SPAWN          = 0x0c; // S2C create another player entity
+    constexpr ui8 ID_POSITION_UPDATE       = 0x08; // S2C move an existing entity
+    constexpr ui8 ID_CHAT_S2C              = 0x19; // S2C chat line
+    constexpr ui8 ID_PING_C2S              = 0x19; // C2S keepalive (direction-specific)
+    constexpr ui8 ID_LOGIN_SUCC            = 34;   // S2C LoginSuccEvent (raw int32)
+    constexpr ui8 ID_CHAT_NOTIFICATION     = 0x25; // S2C ChatMessageNotification (chatType + ChatComponentNotification)
 
-// 1/32 block fixed point used by the mobile S2C position packets.
-constexpr float POS_SCALE   = 32.0f;
-// 360 / 256: the client converts the raw short with (raw * 360) / 256.
-constexpr float ANGLE_SCALE = 1.40625f;
+    // 1/32 block fixed point used by the mobile S2C position packets.
+    constexpr float POS_SCALE   = 32.0f;
+    // 360 / 256: the client converts the raw short with (raw * 360) / 256.
+    constexpr float ANGLE_SCALE = 1.40625f;
 
-// ---------------------------------------------------------------------------
-// Convert server color markers (▢AARRGGBB▥) to client format (^RRGGBB)
-// The client's GUIRenderText::ParseEscapeChar expects ^XXXXXX format
-// (caret + 6 hex digits for RGB), not the server's ▢AARRGGBB▥ format.
-std::string convertColorMarkers(const std::string& in)
-{
-    std::string out;
-    out.reserve(in.size());
-    for (size_t i = 0; i < in.size();)
+    // ---------------------------------------------------------------------------
+    // Convert server color markers (▢AARRGGBB▥) to client format (^RRGGBB)
+    // The client's GUIRenderText::ParseEscapeChar expects ^XXXXXX format
+    // (caret + 6 hex digits for RGB), not the server's ▢AARRGGBB▥ format.
+    std::string convertColorMarkers(const std::string& in)
     {
-        if (i + 2 < in.size()
-            && (ui8)in[i] == 0xE2 && (ui8)in[i + 1] == 0x96)
+        std::string out;
+        out.reserve(in.size());
+        for (size_t i = 0; i < in.size();)
         {
-            const ui8 third = (ui8)in[i + 2];
-            if (third == 0xA2) // colour start: convert ▢AARRGGBB to ^RRGGBB
+            if (i + 2 < in.size()
+                && (ui8)in[i] == 0xE2 && (ui8)in[i + 1] == 0x96)
             {
-                i += 3; // skip marker
-                // Read 8 hex digits (AARRGGBB), convert to ^RRGGBB (drop alpha)
-                if (i + 8 <= in.size())
+                const ui8 third = (ui8)in[i + 2];
+                if (third == 0xA2) // colour start: convert ▢AARRGGBB to ^RRGGBB
                 {
-                    bool allHex = true;
-                    for (size_t n = 0; n < 8; ++n)
+                    i += 3; // skip marker
+                    // Read 8 hex digits (AARRGGBB), convert to ^RRGGBB (drop alpha)
+                    if (i + 8 <= in.size())
                     {
-                        const char c = in[i + n];
-                        if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')))
+                        bool allHex = true;
+                        for (size_t n = 0; n < 8; ++n)
                         {
-                            allHex = false;
-                            break;
+                            const char c = in[i + n];
+                            if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')))
+                            {
+                                allHex = false;
+                                break;
+                            }
+                        }
+                        if (allHex)
+                        {
+                            out.push_back('^');
+                            // Skip first 2 hex digits (alpha), use remaining 6 (RRGGBB)
+                            out.append(in.substr(i + 2, 6));
+                            i += 8;
+                            continue;
                         }
                     }
-                    if (allHex)
-                    {
-                        out.push_back('^');
-                        // Skip first 2 hex digits (alpha), use remaining 6 (RRGGBB)
-                        out.append(in.substr(i + 2, 6));
-                        i += 8;
-                        continue;
-                    }
+                    // If not valid hex, just skip the marker
+                    continue;
                 }
-                // If not valid hex, just skip the marker
-                continue;
+                if (third == 0xA5) // colour end: remove
+                {
+                    i += 3;
+                    continue;
+                }
             }
-            if (third == 0xA5) // colour end: remove
-            {
-                i += 3;
-                continue;
-            }
+            out.push_back(in[i++]);
         }
-        out.push_back(in[i++]);
+        return out;
     }
-    return out;
-}
 
-// ---------------------------------------------------------------------------
-// varint helpers (mirroring encode_uvarint / encode_svarint from the python)
-// ---------------------------------------------------------------------------
-void putUvarint(std::vector<ui8>& out, ui32 value)
-{
-    for (;;)
+    // ---------------------------------------------------------------------------
+    // varint helpers (mirroring encode_uvarint / encode_svarint from the python)
+    // ---------------------------------------------------------------------------
+    void putUvarint(std::vector<ui8>& out, ui32 value)
     {
-        ui8 b = (ui8)(value & 0x7f);
-        value >>= 7;
-        if (value != 0)
-            out.push_back((ui8)(b | 0x80));
-        else
+        for (;;)
         {
-            out.push_back(b);
-            break;
+            ui8 b = (ui8)(value & 0x7f);
+            value >>= 7;
+            if (value != 0)
+                out.push_back((ui8)(b | 0x80));
+            else
+            {
+                out.push_back(b);
+                break;
+            }
         }
     }
-}
 
-void putSvarint(std::vector<ui8>& out, i32 value)
-{
-    // zigzag(n) = (n << 1) ^ (n >> 31), then plain uvarint
-    ui32 zigzag = ((ui32)value << 1) ^ (ui32)(value >> 31);
-    putUvarint(out, zigzag);
-}
-
-// Every string in this protocol is length * 2 (the client shifts the length
-// right by one bit when reading), followed by raw UTF-8 bytes.
-void putString(std::vector<ui8>& out, const std::string& text)
-{
-    putUvarint(out, (ui32)text.size() * 2);
-    out.insert(out.end(), text.begin(), text.end());
-}
-
-bool getUvarint(const ui8* data, size_t len, size_t& offset, ui32& value)
-{
-    value = 0;
-    int shift = 0;
-    while (offset < len)
+    void putSvarint(std::vector<ui8>& out, i32 value)
     {
-        ui8 b = data[offset++];
-        value |= (ui32)(b & 0x7f) << shift;
-        if ((b & 0x80) == 0)
-            return true;
-        shift += 7;
-        if (shift > 28)
-            return false; // longer than 32 bits, malformed for this protocol
+        // zigzag(n) = (n << 1) ^ (n >> 31), then plain uvarint
+        ui32 zigzag = ((ui32)value << 1) ^ (ui32)(value >> 31);
+        putUvarint(out, zigzag);
     }
-    return false;
-}
 
-bool getSvarint(const ui8* data, size_t len, size_t& offset, i32& value)
-{
-    ui32 zigzag;
-    if (!getUvarint(data, len, offset, zigzag))
-        return false;
-    value = (i32)(zigzag >> 1) ^ -(i32)(zigzag & 1);
-    return true;
-}
-
-bool getString(const ui8* data, size_t len, size_t& offset, std::string& value)
-{
-    ui32 rawLen;
-    if (!getUvarint(data, len, offset, rawLen))
-        return false;
-    ui32 stringLen = rawLen >> 1; // low bit is reserved, always 0 for lengths
-    if (offset + stringLen > len)
-        return false;
-    value.assign((const char*)data + offset, stringLen);
-    offset += stringLen;
-    return true;
-}
-
-std::string hexDump(const ui8* data, size_t len)
-{
-    if (!data || len == 0)
-        return "(empty)";
-    std::ostringstream out;
-    for (size_t i = 0; i < len; ++i)
+    // Every string in this protocol is length * 2 (the client shifts the length
+    // right by one bit when reading), followed by raw UTF-8 bytes.
+    void putString(std::vector<ui8>& out, const std::string& text)
     {
-        out << std::hex << std::setw(2) << std::setfill('0') << (int)data[i];
-        if (i + 1 < len)
-            out << ' ';
+        putUvarint(out, (ui32)text.size() * 2);
+        out.insert(out.end(), text.begin(), text.end());
     }
-    return out.str();
-}
 
-bool isPrintable(ui8 c)
-{
-    return c >= 32 && c < 127;
-}
-
-std::string printablePrefix(const ui8* data, size_t len)
-{
-    size_t end = 0;
-    while (end < len && isPrintable(data[end]))
-        ++end;
-    return std::string((const char*)data, end);
-}
-
-// ---------------------------------------------------------------------------
-// ChatComponentString
-//   extra: uvarint list count (0 for plain chat)
-//   flag:  svarint
-//   text:  uvarint(len * 2) + UTF-8
-//   textB: uvarint(len * 2) + UTF-8
-// ---------------------------------------------------------------------------
-struct MobileChatComponent
-{
-    ui32 extraCount = 0;
-    i32 flag = 0;
-    std::string text;
-    std::string textB;
-};
-
-bool readChatComponent(const ui8* data, size_t len, size_t& offset, MobileChatComponent& chat)
-{
-    if (!getUvarint(data, len, offset, chat.extraCount))
+    bool getUvarint(const ui8* data, size_t len, size_t& offset, ui32& value)
+    {
+        value = 0;
+        int shift = 0;
+        while (offset < len)
+        {
+            ui8 b = data[offset++];
+            value |= (ui32)(b & 0x7f) << shift;
+            if ((b & 0x80) == 0)
+                return true;
+            shift += 7;
+            if (shift > 28)
+                return false; // longer than 32 bits, malformed for this protocol
+        }
         return false;
-    if (!getSvarint(data, len, offset, chat.flag))
-        return false;
-    if (!getString(data, len, offset, chat.text))
-        return false;
-    if (!getString(data, len, offset, chat.textB))
-        return false;
-    return true;
-}
+    }
 
-void writeChatComponent(std::vector<ui8>& out, const MobileChatComponent& chat)
-{
-    putUvarint(out, chat.extraCount);
-    putSvarint(out, chat.flag);
-    putString(out, chat.text);
-    putString(out, chat.textB);
-}
+    bool getSvarint(const ui8* data, size_t len, size_t& offset, i32& value)
+    {
+        ui32 zigzag;
+        if (!getUvarint(data, len, offset, zigzag))
+            return false;
+        value = (i32)(zigzag >> 1) ^ -(i32)(zigzag & 1);
+        return true;
+    }
 
-// ---------------------------------------------------------------------------
-// Packet builders
-// ---------------------------------------------------------------------------
+    bool getString(const ui8* data, size_t len, size_t& offset, std::string& value)
+    {
+        ui32 rawLen;
+        if (!getUvarint(data, len, offset, rawLen))
+            return false;
+        ui32 stringLen = rawLen >> 1; // low bit is reserved, always 0 for lengths
+        if (offset + stringLen > len)
+            return false;
+        value.assign((const char*)data + offset, stringLen);
+        offset += stringLen;
+        return true;
+    }
 
-// S2CPacketType1: entityId, spawn[x,y,z], playerNames, flag
-std::vector<ui8> buildLoginResponse(int entityId, const int spawn[3],
-                                    const std::vector<std::string>& playerNames)
-{
-    std::vector<ui8> out;
-    out.push_back(ID_LOGIN);
+    std::string hexDump(const ui8* data, size_t len)
+    {
+        if (!data || len == 0)
+            return "(empty)";
+        std::ostringstream out;
+        for (size_t i = 0; i < len; ++i)
+        {
+            out << std::hex << std::setw(2) << std::setfill('0') << (int)data[i];
+            if (i + 1 < len)
+                out << ' ';
+        }
+        return out.str();
+    }
 
-    putSvarint(out, entityId);
-    for (int i = 0; i < 3; ++i)
-        putSvarint(out, spawn[i]);
+    bool isPrintable(ui8 c)
+    {
+        return c >= 32 && c < 127;
+    }
 
-    putUvarint(out, (ui32)playerNames.size() * 2); // vector count is also * 2
-    for (const std::string& name : playerNames)
+    std::string printablePrefix(const ui8* data, size_t len)
+    {
+        size_t end = 0;
+        while (end < len && isPrintable(data[end]))
+            ++end;
+        return std::string((const char*)data, end);
+    }
+
+    // ---------------------------------------------------------------------------
+    // ChatComponentString
+    //   extra: uvarint list count (0 for plain chat)
+    //   flag:  svarint
+    //   text:  uvarint(len * 2) + UTF-8
+    //   textB: uvarint(len * 2) + UTF-8
+    // ---------------------------------------------------------------------------
+    struct MobileChatComponent
+    {
+        ui32 extraCount = 0;
+        i32 flag = 0;
+        std::string text;
+        std::string textB;
+    };
+
+    bool readChatComponent(const ui8* data, size_t len, size_t& offset, MobileChatComponent& chat)
+    {
+        if (!getUvarint(data, len, offset, chat.extraCount))
+            return false;
+        if (!getSvarint(data, len, offset, chat.flag))
+            return false;
+        if (!getString(data, len, offset, chat.text))
+            return false;
+        if (!getString(data, len, offset, chat.textB))
+            return false;
+        return true;
+    }
+
+    void writeChatComponent(std::vector<ui8>& out, const MobileChatComponent& chat)
+    {
+        putUvarint(out, chat.extraCount);
+        putSvarint(out, chat.flag);
+        putString(out, chat.text);
+        putString(out, chat.textB);
+    }
+
+    // ---------------------------------------------------------------------------
+    // Packet builders
+    // ---------------------------------------------------------------------------
+
+    // S2CPacketType1: entityId, spawn[x,y,z], playerNames, flag
+    std::vector<ui8> buildLoginResponse(int entityId, const int spawn[3],
+                                        const std::vector<std::string>& playerNames)
+    {
+        std::vector<ui8> out;
+        out.push_back(ID_LOGIN);
+
+        putSvarint(out, entityId);
+        for (int i = 0; i < 3; ++i)
+            putSvarint(out, spawn[i]);
+
+        putUvarint(out, (ui32)playerNames.size() * 2); // vector count is also * 2
+        for (const std::string& name : playerNames)
+            putString(out, name);
+
+        putUvarint(out, 1); // flag
+        return out;
+    }
+
+    // S2CPacketType12: creates EntityOtherPlayerMP on the client.
+    // entityId, name, nameB, x*32, y*32, z*32, yaw, pitch, flag
+    std::vector<ui8> buildPlayerSpawn(int entityId, const std::string& name,
+                                      float x, float y, float z,
+                                      float yaw, float pitch, ui8 flag)
+    {
+        std::vector<ui8> out;
+        out.push_back(ID_PLAYER_SPAWN);
+
+        putSvarint(out, entityId);
         putString(out, name);
+        putString(out, ""); // second string, decoded but unused by the client
+        putSvarint(out, (i32)std::lround(x * POS_SCALE));
+        putSvarint(out, (i32)std::lround(y * POS_SCALE));
+        putSvarint(out, (i32)std::lround(z * POS_SCALE));
+        putSvarint(out, (i32)std::lround(yaw / ANGLE_SCALE));
+        putSvarint(out, (i32)std::lround(pitch / ANGLE_SCALE));
+        putUvarint(out, flag);
+        return out;
+    }
 
-    putUvarint(out, 1); // flag
-    return out;
-}
+    // S2CPacketType8: moves an EntityOtherPlayerMP that already exists.
+    std::vector<ui8> buildPositionUpdate(int entityId, float x, float y, float z,
+                                         float yaw, float pitch)
+    {
+        std::vector<ui8> out;
+        out.push_back(ID_POSITION_UPDATE);
 
-// S2CPacketType12: creates EntityOtherPlayerMP on the client.
-// entityId, name, nameB, x*32, y*32, z*32, yaw, pitch, flag
-std::vector<ui8> buildPlayerSpawn(int entityId, const std::string& name,
-                                  float x, float y, float z,
-                                  float yaw, float pitch, ui8 flag)
-{
-    std::vector<ui8> out;
-    out.push_back(ID_PLAYER_SPAWN);
+        putSvarint(out, entityId);
+        putSvarint(out, (i32)std::lround(x * POS_SCALE));
+        putSvarint(out, (i32)std::lround(y * POS_SCALE));
+        putSvarint(out, (i32)std::lround(z * POS_SCALE));
+        putSvarint(out, (i32)std::lround(yaw / ANGLE_SCALE));
+        putSvarint(out, (i32)std::lround(pitch / ANGLE_SCALE));
+        return out;
+    }
 
-    putSvarint(out, entityId);
-    putString(out, name);
-    putString(out, ""); // second string, decoded but unused by the client
-    putSvarint(out, (i32)std::lround(x * POS_SCALE));
-    putSvarint(out, (i32)std::lround(y * POS_SCALE));
-    putSvarint(out, (i32)std::lround(z * POS_SCALE));
-    putSvarint(out, (i32)std::lround(yaw / ANGLE_SCALE));
-    putSvarint(out, (i32)std::lround(pitch / ANGLE_SCALE));
-    putUvarint(out, flag);
-    return out;
-}
+    // Block update / block break confirmation (mobile client pid 0x0b).
+    std::vector<ui8> buildBlockUpdate(int x, int y, int z, int blockId, int blockData)
+    {
+        std::vector<ui8> out;
+        out.push_back(ID_BLOCK_UPDATE);
 
-// S2CPacketType8: moves an EntityOtherPlayerMP that already exists.
-std::vector<ui8> buildPositionUpdate(int entityId, float x, float y, float z,
-                                     float yaw, float pitch)
-{
-    std::vector<ui8> out;
-    out.push_back(ID_POSITION_UPDATE);
-
-    putSvarint(out, entityId);
-    putSvarint(out, (i32)std::lround(x * POS_SCALE));
-    putSvarint(out, (i32)std::lround(y * POS_SCALE));
-    putSvarint(out, (i32)std::lround(z * POS_SCALE));
-    putSvarint(out, (i32)std::lround(yaw / ANGLE_SCALE));
-    putSvarint(out, (i32)std::lround(pitch / ANGLE_SCALE));
-    return out;
-}
-
-// Block update / block break confirmation (mobile client pid 0x0b).
-std::vector<ui8> buildBlockUpdate(int x, int y, int z, int blockId, int blockData)
-{
-    std::vector<ui8> out;
-    out.push_back(ID_BLOCK_UPDATE);
-
-    putSvarint(out, x);
-    putSvarint(out, y);
-    putSvarint(out, z);
-    putUvarint(out, (ui32)blockId);
-    putUvarint(out, (ui32)blockData);
-    return out;
-}
+        putSvarint(out, x);
+        putSvarint(out, y);
+        putSvarint(out, z);
+        putUvarint(out, (ui32)blockId);
+        putUvarint(out, (ui32)blockData);
+        return out;
+    }
 
 } // namespace
 
 MobileProtocol::MobileProtocol(Sender sender)
-    : m_send(std::move(sender))
+: m_send(std::move(sender))
 {
 }
 
@@ -347,35 +347,35 @@ void MobileProtocol::handlePacket(ui64 sid, const ui8* data, size_t len)
 
     switch (pid)
     {
-    case ID_LOGIN:
-        handleLogin(sid, body, bodyLen);
-        break;
-    case ID_POSITION:
-        handlePosition(sid, body, bodyLen);
-        break;
-    case ID_CHAT:
-        handleChat(sid, body, bodyLen);
-        break;
-    case ID_PLAYER_ACTION:
-        handlePlayerAction(sid, body, bodyLen);
-        break;
-    case ID_BLOCK_BREAK:
-        handleBlockBreak(sid, body, bodyLen);
-        break;
-    case ID_BLOCK_ACTION:
-        handleBlockAction(sid, body, bodyLen);
-        break;
-    case 0x16:
-        handleChestOpen(sid, body, bodyLen);
-        break;
-    case ID_PING_C2S:
-        // Client keepalive. It happens to share 0x19 with the S2C chat id;
-        // inbound 0x19 is a ping, so swallow it instead of logging it.
-        break;
-    default:
-        LogDebug("[MobileGame] unhandled C2S 0x%02x from %llu (%zu bytes)",
-                 (unsigned)pid, (unsigned long long)sid, len);
-        break;
+        case ID_LOGIN:
+            handleLogin(sid, body, bodyLen);
+            break;
+        case ID_POSITION:
+            handlePosition(sid, body, bodyLen);
+            break;
+        case ID_CHAT:
+            handleChat(sid, body, bodyLen);
+            break;
+        case ID_PLAYER_ACTION:
+            handlePlayerAction(sid, body, bodyLen);
+            break;
+        case ID_BLOCK_BREAK:
+            handleBlockBreak(sid, body, bodyLen);
+            break;
+        case ID_BLOCK_ACTION:
+            handleBlockAction(sid, body, bodyLen);
+            break;
+        case 0x16:
+            handleChestOpen(sid, body, bodyLen);
+            break;
+        case ID_PING_C2S:
+            // Client keepalive. It happens to share 0x19 with the S2C chat id;
+            // inbound 0x19 is a ping, so swallow it instead of logging it.
+            break;
+        default:
+            LogDebug("[MobileGame] unhandled C2S 0x%02x from %llu (%zu bytes)",
+                     (unsigned)pid, (unsigned long long)sid, len);
+            break;
     }
 }
 
@@ -414,14 +414,14 @@ void MobileProtocol::handleLogin(ui64 sid, const ui8* body, size_t len)
     }
 
     LogInfo("[MobileGame] login from %llu: openId=%s name=%s entityId=%d"
-            " (marker=0x%02x nameLenByte=%u realNameLen=%zu)",
+    " (marker=0x%02x nameLenByte=%u realNameLen=%zu)",
             (unsigned long long)sid, openId.c_str(), peer.name.c_str(),
             peer.entityId, (unsigned)marker, (unsigned)nameLen, peer.name.size());
 
     if (nameLen != peer.name.size())
     {
         LogWarn("[MobileGame] login name length byte (%u) does not match parsed name"
-                " length (%zu) for %s", (unsigned)nameLen, peer.name.size(),
+        " length (%zu) for %s", (unsigned)nameLen, peer.name.size(),
                 peer.name.c_str());
     }
 
@@ -562,23 +562,23 @@ void MobileProtocol::handlePosition(ui64 sid, const ui8* body, size_t len)
     if (peer.entityId == 0)
         return; // not logged in yet
 
-    // First time another peer sees this player, send S2CPacket<12> (create
-    // entity). Later updates use S2CPacket<8> (move entity) to avoid spawning
-    // duplicate ghost players.
-    for (auto& entry : m_peers)
-    {
-        if (entry.first == sid || entry.second.entityId == 0)
-            continue;
-        if (peer.introducedTo.count(entry.first) != 0)
-            continue;
+        // First time another peer sees this player, send S2CPacket<12> (create
+        // entity). Later updates use S2CPacket<8> (move entity) to avoid spawning
+        // duplicate ghost players.
+        for (auto& entry : m_peers)
+        {
+            if (entry.first == sid || entry.second.entityId == 0)
+                continue;
+            if (peer.introducedTo.count(entry.first) != 0)
+                continue;
 
-        std::vector<ui8> spawnPacket = buildPlayerSpawn(
-            peer.entityId, peer.name, x, y, z, yaw, pitch, 1);
-        send(entry.first, spawnPacket, true);
-        peer.introducedTo.insert(entry.first);
-    }
+            std::vector<ui8> spawnPacket = buildPlayerSpawn(
+                peer.entityId, peer.name, x, y, z, yaw, pitch, 1);
+            send(entry.first, spawnPacket, true);
+            peer.introducedTo.insert(entry.first);
+        }
 
-    broadcastPositionUpdate(sid, peer);
+        broadcastPositionUpdate(sid, peer);
 }
 
 void MobileProtocol::broadcastPositionUpdate(ui64 movingSid, Peer& movingPeer)
@@ -597,7 +597,7 @@ void MobileProtocol::broadcastPositionUpdate(ui64 movingSid, Peer& movingPeer)
             continue;
         if (movingPeer.introducedTo.count(entry.first) == 0)
             continue; // no spawn packet sent to this peer yet
-        send(entry.first, packet, true);
+            send(entry.first, packet, true);
     }
 }
 
@@ -658,7 +658,9 @@ void MobileProtocol::sendChatRelay(const std::string& senderName, const std::str
     outChat.extraCount = 0;
     outChat.flag = 0;
     outChat.text = convertColorMarkers(message);  // Convert color markers for client GUI
-    outChat.textB = senderName.empty() ? std::string("SERVER") : senderName;
+    // Empty sender = server message: leave the name empty so the client does
+    // not prefix it with "<SERVER>".
+    outChat.textB = senderName;
 
     std::vector<ui8> packet;
     packet.push_back(ID_CHAT_S2C);
@@ -691,7 +693,9 @@ void MobileProtocol::sendChatRelayTo(ui64 sid, const std::string& senderName, co
     outChat.extraCount = 0;
     outChat.flag = 0;
     outChat.text = convertColorMarkers(message);  // Convert color markers for client GUI
-    outChat.textB = senderName.empty() ? std::string("SERVER") : senderName;
+    // Empty sender = server message: leave the name empty so the client does
+    // not prefix it with "<SERVER>".
+    outChat.textB = senderName;
 
     std::vector<ui8> packet;
     packet.push_back(ID_CHAT_S2C);
@@ -817,7 +821,7 @@ void MobileProtocol::handleChestOpen(ui64 sid, const ui8* body, size_t len)
             sendEmptyChestInventory(sid, x, y, z);
             return;
         }
-        
+
         // Get chest items for this position
         std::vector<ChestGUIItem> chestItems;
         if (!chestGUI->getChestItems(x, y, z, chestItems))
@@ -826,7 +830,7 @@ void MobileProtocol::handleChestOpen(ui64 sid, const ui8* body, size_t len)
             sendEmptyChestInventory(sid, x, y, z);
             return;
         }
-        
+
         // Create S2CPacketChestInventory packet
         auto chestPkt = std::make_shared<S2CPacketChestInventory>();
         chestPkt->entityId = -1;
@@ -835,7 +839,7 @@ void MobileProtocol::handleChestOpen(ui64 sid, const ui8* body, size_t len)
         chestPkt->blockPosZ = (i16)z;
         chestPkt->face = 0;
         chestPkt->hitPos = {0, 0, 0};
-        
+
         // Convert chest items to network format
         std::vector<NETWORK_DEFINE::ItemStackInfo> networkItems;
         for (const auto& item : chestItems)
@@ -843,22 +847,22 @@ void MobileProtocol::handleChestOpen(ui64 sid, const ui8* body, size_t len)
             networkItems.push_back(chestGUI->makeItemStack(item));
         }
         chestPkt->chestInventory = networkItems;
-        
+
         // Encode the packet to get serialized bytes
         chestPkt->encode();
-        
+
         // Get the serialized data and number of bytes used
         const ui8* serializedData = chestPkt->GetData();
         size_t numBytes = chestPkt->GetNumberOfBytesUsed();
-        
+
         // Build mobile packet: 1-byte pid (32 = ChestInventory) + serialized data
         std::vector<ui8> mobilePacket;
         mobilePacket.push_back(0x20); // pid = 32 = S2CPacketType::ChestInventory
         mobilePacket.insert(mobilePacket.end(), serializedData, serializedData + numBytes);
-        
+
         // Send via mobile protocol
         send(sid, mobilePacket, true);
-        
+
         LogInfo("[MobileGame] -> chest inventory to %llu at (%d,%d,%d) with %zu items",
                 (unsigned long long)sid, x, y, z, networkItems.size());
     }
@@ -876,7 +880,7 @@ void MobileProtocol::sendEmptyChestInventory(ui64 sid, i32 x, i32 y, i32 z)
     mobilePacket.push_back(0x20); // pid = 32 = S2CPacketType::ChestInventory
     // No items in inventory
     send(sid, mobilePacket, true);
-    
+
     LogInfo("[MobileGame] -> empty chest inventory to %llu at (%d,%d,%d)",
             (unsigned long long)sid, x, y, z);
 }
