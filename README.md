@@ -3,3 +3,6 @@
 - Gameserver adapted to work to engine 10000
 - and a api thats it lmao
 - res for gameserver 
+
+# TODO :
+- Fix most of S2C Events like breaking blocks being stopped on certain games
